@@ -49,9 +49,9 @@ export async function addToWatchlist(req: AuthRequest, res: Response) {
   try {
     const { movieId, profileId } = req.body;
 
-    if (!movieId || !profileId) {
-      return res.status(400).json({ error: "movieId and profileId are required" });
-    }
+  if (!Number.isInteger(movieId) || movieId <= 0 || typeof profileId !== "string") {
+  return res.status(400).json({ error: "Valid movieId and profileId are required" });
+}
 
     const ownership = await verifyProfileOwnership(profileId, req.user!.userId);
     if (!ownership.valid) {
@@ -85,9 +85,9 @@ export async function removeFromWatchlist(req: AuthRequest, res: Response) {
     const movieId = Number(req.params.movieId);
     const profileId = req.query.profileId as string;
 
-    if (!profileId) {
-      return res.status(400).json({ error: "profileId is required" });
-    }
+    if (!Number.isInteger(movieId) || movieId <= 0 || typeof req.query.profileId !== "string") {
+  return res.status(400).json({ error: "Valid movieId and profileId are required" });
+}
 
     const ownership = await verifyProfileOwnership(profileId, req.user!.userId);
     if (!ownership.valid) {

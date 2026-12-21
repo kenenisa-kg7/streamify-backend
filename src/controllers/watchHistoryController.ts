@@ -50,13 +50,16 @@ export async function updateWatchProgress(req: AuthRequest, res: Response) {
   try {
     const { movieId, profileId, progress } = req.body;
 
-    if (!movieId || !profileId || progress === undefined) {
-      return res.status(400).json({ error: "movieId, profileId, and progress are required" });
-    }
-
-    if (progress < 0 || progress > 100) {
-      return res.status(400).json({ error: "progress must be between 0 and 100" });
-    }
+   if (
+  !Number.isInteger(movieId) ||
+  movieId <= 0 ||
+  typeof profileId !== "string" ||
+  typeof progress !== "number" ||
+  progress < 0 ||
+  progress > 100
+) {
+  return res.status(400).json({ error: "Valid movieId, profileId and progress (0 to 100) are required" });
+}
 
     const ownership = await verifyProfileOwnership(profileId, req.user!.userId);
     if (!ownership.valid) {
@@ -90,9 +93,9 @@ export async function removeFromHistory(req: AuthRequest, res: Response) {
     const movieId = Number(req.params.movieId);
     const profileId = req.query.profileId as string;
 
-    if (!profileId) {
-      return res.status(400).json({ error: "profileId is required" });
-    }
+  if (!Number.isInteger(movieId) || movieId <= 0 || typeof req.query.profileId !== "string") {
+  return res.status(400).json({ error: "Valid movieId and profileId are required" });
+}
 
     const ownership = await verifyProfileOwnership(profileId, req.user!.userId);
     if (!ownership.valid) {
