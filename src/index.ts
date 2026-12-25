@@ -7,7 +7,7 @@ import watchlistRoutes from "./routes/watchlist";
 import favoriteRoutes from "./routes/favorites";
 import watchHistoryRoutes from "./routes/watchHistory";
 import recommendationRoutes from "./routes/recommendations";
-
+import chatRoutes from "./routes/chat";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -26,7 +26,7 @@ app.use("/api/watchlist", watchlistRoutes);
 app.use("/api/favorites", favoriteRoutes);
 app.use("/api/watch-history", watchHistoryRoutes);
 app.use("/api/recommendations", recommendationRoutes);
-
+app.use("/api/chat", chatRoutes);
 // Unknown address
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });
