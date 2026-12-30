@@ -1,0 +1,11 @@
+# Local run. The database is Neon (remote), so only the API runs here.
+services:
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      PORT: 5000
+    restart: unless-stopped

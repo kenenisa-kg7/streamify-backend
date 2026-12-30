@@ -19,6 +19,11 @@ app.get("/", (req, res) => {
   res.json({ message: "Streamify API is running!" });
 });
 
+// Used by hosts and monitors to check the server is up
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" });
+});
+
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/profiles", profileRoutes);

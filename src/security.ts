@@ -22,6 +22,27 @@ export function applySecurity(app: Express) {
   app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 
   app.use(express.json({ limit: "10kb" }));
+    // The AI routes call a paid API, so they get their own limits
+  app.use(
+    "/api/chat",
+    rateLimit({
+      windowMs: 60 * 60 * 1000,
+      limit: 30,
+      standardHeaders: true,
+      legacyHeaders: false,
+      message: { message: "Too many chat requests. Try again later." },
+    })
+  );
+  app.use(
+    "/api/recommendations",
+    rateLimit({
+      windowMs: 60 * 60 * 1000,
+      limit: 60,
+      standardHeaders: true,
+      legacyHeaders: false,
+      message: { message: "Too many requests. Try again later." },
+    })
+  );
 
   // Slows down password guessing
   app.use(
